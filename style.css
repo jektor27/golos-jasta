@@ -306,6 +306,44 @@ code {
 
 .track-text h2 { margin-bottom: 16px; }
 
+.lyrics-panel {
+  scroll-margin-top: 92px;
+  margin-top: 44px;
+  padding: 28px 0 8px;
+  border-top: 1px solid var(--line);
+}
+
+.lyrics-panel-kicker {
+  margin: 0 0 8px;
+  font-size: 12px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--dim);
+}
+
+.lyrics-panel h2 {
+  margin: 0 0 10px;
+}
+
+.lyrics-panel-hint {
+  margin: 0 0 18px;
+  color: var(--dim);
+  font-size: 15px;
+}
+
+.lyrics-panel .lyrics {
+  margin: 0 0 16px;
+}
+
+.lyrics-panel .lyrics-note {
+  min-height: 1.2em;
+}
+
+.track-lyrics-link.is-active {
+  border-bottom-color: currentColor;
+  color: var(--text);
+}
+
 .lyrics-note {
   margin: 0;
   font-size: 14px;
