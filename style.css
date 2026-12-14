@@ -266,6 +266,38 @@ code {
 .track h2 { font-size: 20px; margin: 0 0 10px; font-weight: normal; }
 .track audio { width: 100%; }
 
+.track-artist {
+  margin: 0 0 12px;
+  font-size: 14px;
+  color: var(--dim);
+  letter-spacing: 0.03em;
+}
+
+.track-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px;
+  margin: 14px 0 0;
+  font-size: 14px;
+}
+
+.track-links .track-link { color: var(--accent); }
+
+.lyrics {
+  white-space: pre-wrap;
+  font-family: inherit;
+  font-size: 15px;
+  line-height: 1.7;
+  color: var(--dim);
+  margin: 0 0 18px;
+  padding: 18px 20px;
+  border-left: 2px solid var(--accent);
+  background: rgba(255, 255, 255, 0.02);
+}
+
+#tri-tela-text { margin-top: 44px; }
+#track-texts { margin-top: 36px; }
+
 footer {
   max-width: var(--max);
   margin: 0 auto;

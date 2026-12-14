@@ -368,11 +368,11 @@
       <h2 class="section-title">Вся система дышит здесь</h2>
       <div class="bento-grid">
         <div class="bento-card">
-          <div class="stat-number" data-target="128">0</div>
+          <div class="stat-number" data-target="128">128</div>
           <div class="stat-label">узлов в экосистеме</div>
         </div>
         <div class="bento-card">
-          <div class="stat-number" data-target="898">0</div>
+          <div class="stat-number" data-target="898">898</div>
           <div class="stat-label">связей между страницами</div>
         </div>
         <div class="bento-card wide">
@@ -448,6 +448,7 @@
       el.dataset.done = '1';
       const target = +el.getAttribute('data-target');
       if (reduceMotion) { el.textContent = target; return; }
+      el.textContent = '0';
       const duration = 1500;
       const start = performance.now();
 
