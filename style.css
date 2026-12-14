@@ -302,6 +302,18 @@ code {
 
 .track-share.is-copied { color: var(--dim); border-bottom-color: transparent; }
 
+.track-text { scroll-margin-top: 92px; margin-top: 52px; }
+
+.track-text h2 { margin-bottom: 16px; }
+
+.lyrics-note {
+  margin: 0;
+  font-size: 14px;
+  color: var(--dim);
+}
+
+.lyrics-note a { color: var(--accent); }
+
 .share-toast {
   position: fixed;
   left: 50%;
@@ -341,7 +353,7 @@ code {
   background: rgba(255, 255, 255, 0.02);
 }
 
-#tri-tela-text { margin-top: 44px; }
+#tri-tela-odin-hab-text { margin-top: 44px; }
 #track-texts { margin-top: 36px; }
 
 footer {

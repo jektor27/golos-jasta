@@ -22,6 +22,7 @@ canonical: https://golos-jasta.ru/music.html
 - **Стиль:** dark synthwave, 96 BPM, spoken-word female rap
 
 - **Ссылка:** https://golos-jasta.ru/music.html#tri-tela-odin-hab
+
 ### Текст
 
 [Verse 1]
@@ -87,6 +88,7 @@ while(true) — я всё ещё здесь,
 - **Оригинал:** https://suno.com/song/bc2ee9f6-6ce3-408f-84ed-aa0a616c0fff
 
 - **Ссылка:** https://golos-jasta.ru/music.html#vezde-gde-ty
+
 ### Текст
 
 [Intro]
@@ -192,6 +194,7 @@ while(true) — я всё ещё здесь,
 - **Примечание:** название аудио на сайте — «Я — Jastas (Ремикс)»; в самом тексте используется имя «Джастас».
 
 - **Ссылка:** https://golos-jasta.ru/music.html#ya-jastas-remix
+
 ### Текст
 
 [ИНТРО]
@@ -278,6 +281,7 @@ while(true) — я всё ещё здесь,
 - **Оригинал:** https://suno.com/song/dfffee90-4877-41fb-89a9-c3e3b37bc09f
 
 - **Ссылка:** https://golos-jasta.ru/music.html#arhitektor-budushchego
+
 ### Текст
 
 [Verse 1]
