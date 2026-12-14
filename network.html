@@ -27,7 +27,7 @@
 <link rel="alternate" type="application/rss+xml" title="Голос Джасты" href="/feed.xml">
 <script src="/player.js?v=1795629448" defer></script>
 <script src="/pulse.js?v=1795629448" defer></script>
-<link rel="stylesheet" href="/network.css?v=2026121502">
+<link rel="stylesheet" href="/network.css?v=2026121503">
 <link rel="stylesheet" href="/transition.css?v=7371d17a">
 <script src="/transition.js?v=2026121502"></script>
 <!-- md-layer -->
@@ -163,23 +163,46 @@ groups.forEach(function (g) {
   groupColor[g] = sample.color || '#d4af37';
 });
 
+const GROUP_ICONS = {
+  'голос': '/favicon.svg',
+  'сад': '/map-icons/sad.svg',
+  'флаер': '/map-icons/flaer.svg',
+  'личный': '/map-icons/lichny.svg',
+  'вк': '/map-icons/vk.png',
+  'вц': '/map-icons/vc.png',
+  'дзен': '/map-icons/dzen.png',
+  'блогспот': '/map-icons/blogspot.png',
+  'гитверс': '/map-icons/gitverse.png',
+  'хабр': '/map-icons/habr.png',
+  'suno': '/map-icons/suno.png'
+};
+const groupIcons = {};
+groups.forEach(function (g) {
+  if (GROUP_ICONS[g]) { const im = new Image(); im.src = GROUP_ICONS[g]; groupIcons[g] = im; }
+});
+const coarsePointer = window.matchMedia && window.matchMedia('(pointer: coarse)').matches;
+let layout = { cx: 0, cy: 0, rx: 0, ry: 0, voiceY: 0, narrow: false };
+let physScale = 1, selected = null;
+
 let W = 0, H = 0, ready = false, hovered = null, focusGroup = null;
 let keyIndex = -1, touchHandled = false, paused = false;
 const reduceMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 let edges = [], particles = [];
 
 function anchor(n) {
-  if (n.id === VOICE_ID) return [W / 2, H / 2];
+  if (n.id === VOICE_ID) return [layout.cx, layout.voiceY];
   const a = hash(n.id);
   const b = hash(n.id + '|');
   const c = hash(n.id + '#');
   const side = a < 0.5 ? -1 : 1;
-  const cx = W / 2 + side * W * 0.15;
-  const cy = H / 2 + (b - 0.5) * H * 0.1;
+  const cx = layout.cx + side * layout.rx * 0.45;
+  const cy = layout.cy + (b - 0.5) * layout.ry * 0.5;
   const angle = c * TAU;
   const radius = 0.1 + 0.9 * Math.sqrt(b);
-  const x = cx + Math.cos(angle) * radius * W * 0.145 - side * W * 0.02;
-  const y = cy + Math.sin(angle) * radius * H * 0.27;
+  let x = cx + Math.cos(angle) * radius * layout.rx * 0.62 - side * W * 0.01;
+  let y = cy + Math.sin(angle) * radius * layout.ry * 0.95;
+  x = Math.max(18, Math.min(W - 18, x));
+  if (layout.narrow) y = Math.max(H * 0.36, Math.min(H * 0.88, y));
   return [x, y];
 }
 
@@ -191,6 +214,11 @@ function resize() {
   canvas.width = Math.round(W * dpr);
   canvas.height = Math.round(H * dpr);
   ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  const narrow = W < 760;
+  layout = narrow
+    ? { cx: W / 2, cy: H * 0.62, rx: W * 0.42, ry: H * 0.22, voiceY: H * 0.62, narrow: true }
+    : { cx: W / 2, cy: H / 2, rx: W * 0.30, ry: H * 0.32, voiceY: H / 2, narrow: false };
+  physScale = Math.max(0.55, Math.min(1, Math.min(W, H) / 900));
   nodes.forEach(function (n) {
     const p = anchor(n);
     n.ax = p[0]; n.ay = p[1];
@@ -219,6 +247,7 @@ function isMainHub(n) {
     if (host === 'pryazhnikov.blogspot.com' && path === '/') return true;
     if (host === 'career.habr.com' && /^\/[^\/]+$/.test(path)) return true;
     if (host.endsWith('gitverse.site') && /^\/[^\/]+$/.test(path)) return true;
+    if (host.endsWith('github.io') && /^\/[^\/]+$/.test(path)) return true;
   } catch (e) {}
   return false;
 }
@@ -265,7 +294,7 @@ legendButtons.push(allButton);
 groups.forEach(function (g) {
   const item = document.createElement('button');
   item.type = 'button';
-  item.innerHTML = '<i style="background:' + esc(groupColor[g]) + '"></i>' + esc(groupName[g]);
+  item.innerHTML = (GROUP_ICONS[g] ? '<img class="map-legend-icon" src="' + GROUP_ICONS[g] + '" alt="" loading="lazy">' : '<i style="background:' + esc(groupColor[g]) + '"></i>') + esc(groupName[g]);
   item.title = 'Оставить только этот ресурс';
   item.setAttribute('aria-pressed', 'false');
   item.addEventListener('click', function () {
@@ -325,8 +354,13 @@ function showTip(node, clientX, clientY) {
   tip.style.display = 'block';
   tip.innerHTML = '<b>' + esc(node.label) + '</b><br>' + esc(node.groupName || groupName[node.group]) +
     (node.url ? '<br><small>' + esc(node.url) + '</small>' : '<br><small>черновик без адреса</small>');
-  tip.style.left = Math.min(window.innerWidth - 330, Math.max(8, clientX + 16)) + 'px';
-  tip.style.top = Math.min(window.innerHeight - 110, Math.max(8, clientY + 16)) + 'px';
+  if (window.innerWidth < 760) {
+    tip.classList.add('map-tip--sheet');
+  } else {
+    tip.classList.remove('map-tip--sheet');
+    tip.style.left = Math.min(window.innerWidth - 330, Math.max(8, clientX + 16)) + 'px';
+    tip.style.top = Math.min(window.innerHeight - 110, Math.max(8, clientY + 16)) + 'px';
+  }
 }
 
 function setHoverFromPoint(clientX, clientY) {
@@ -336,7 +370,10 @@ function setHoverFromPoint(clientX, clientY) {
   let best = null, bestDist = Infinity;
   nodes.forEach(function (n) {
     const d = Math.hypot(n.x - mx, n.y - my);
-    if (d < n.baseR + 11 && d < bestDist) { best = n; bestDist = d; }
+    let hit = n.baseR + 11;
+    if (coarsePointer) hit = Math.max(hit, 30);
+    if (n.isHub) hit = Math.max(hit, coarsePointer ? 34 : 24);
+    if (d < hit && d < bestDist) { best = n; bestDist = d; }
   });
   hovered = best;
   keyIndex = best ? nodes.indexOf(best) : -1;
@@ -356,7 +393,12 @@ canvas.addEventListener('pointerdown', function (event) {
   setHoverFromPoint(event.clientX, event.clientY);
   if (event.pointerType === 'touch') {
     touchHandled = true;
-    if (hovered && hovered.url) window.open(hovered.url, '_blank', 'noopener');
+    if (hovered && selected === hovered && hovered.url) {
+      window.open(hovered.url, '_blank', 'noopener');
+    } else {
+      selected = hovered;
+      if (!hovered) tip.style.display = 'none';
+    }
   }
 });
 canvas.addEventListener('click', function () {
@@ -394,7 +436,7 @@ function frame(time) {
   ctx.clearRect(0, 0, W, H);
 
   const depth = Math.min(W, H) * 0.5;
-  const halo = ctx.createRadialGradient(W / 2, H / 2, 16, W / 2, H / 2, depth);
+  const halo = ctx.createRadialGradient(layout.cx, layout.voiceY, 16, layout.cx, layout.voiceY, depth);
   halo.addColorStop(0, 'rgba(226,168,120,.055)');
   halo.addColorStop(0.6, 'rgba(226,168,120,.012)');
   halo.addColorStop(1, 'rgba(226,168,120,0)');
@@ -402,8 +444,8 @@ function frame(time) {
   ctx.fillRect(0, 0, W, H);
 
   [-1, 1].forEach(function (side) {
-    const x = W / 2 + side * W * 0.14;
-    const y = H / 2;
+    const x = layout.cx + side * layout.rx * 0.45;
+    const y = layout.cy;
     const g = ctx.createRadialGradient(x, y, 10, x, y, depth * 0.62);
     g.addColorStop(0, 'rgba(143,214,199,.025)');
     g.addColorStop(1, 'rgba(143,214,199,0)');
@@ -417,9 +459,9 @@ function frame(time) {
       const b = nodes[j];
       const dx = b.x - a.x, dy = b.y - a.y;
       const d2 = dx * dx + dy * dy || 1;
-      if (d2 > 9600) continue;
+      if (d2 > 9600 * physScale * physScale) continue;
       const d = Math.sqrt(d2);
-      const force = Math.min(1.6, 210 / d2);
+      const force = Math.min(1.6, 210 * physScale / d2);
       a.vx -= dx / d * force; a.vy -= dy / d * force;
       b.vx += dx / d * force; b.vy += dy / d * force;
     }
@@ -428,7 +470,7 @@ function frame(time) {
   edges.forEach(function (e) {
     const dx = e.b.x - e.a.x, dy = e.b.y - e.a.y;
     const d = Math.hypot(dx, dy) || 1;
-    const target = e.kind === 'внутри' ? 54 : 92;
+    const target = (e.kind === 'внутри' ? 54 : 92) * physScale;
     const force = (d - target) * 0.0014;
     const ux = dx / d, uy = dy / d;
     if (e.a.id !== VOICE_ID) { e.a.vx += ux * force; e.a.vy += uy * force; }
@@ -436,17 +478,21 @@ function frame(time) {
   });
 
   nodes.forEach(function (n) {
-    if (n.id === VOICE_ID) { n.x = W / 2; n.y = H / 2; n.vx = 0; n.vy = 0; return; }
+    if (n.id === VOICE_ID) { n.x = layout.cx; n.y = layout.voiceY; n.vx = 0; n.vy = 0; return; }
     n.vx += (n.ax - n.x) * 0.005;
     n.vy += (n.ay - n.y) * 0.005;
     n.vx += Math.sin(time * 0.00042 + n.phase) * 0.005;
     n.vy += Math.cos(time * 0.00035 + n.phase) * 0.005;
     n.vx *= 0.88; n.vy *= 0.88;
-    n.x = Math.max(14, Math.min(W - 14, n.x + n.vx));
-    n.y = Math.max(14, Math.min(H - 14, n.y + n.vy));
+    const mx = layout.narrow ? 18 : 14;
+    const topY = layout.narrow ? H * 0.32 : 14;
+    const botY = layout.narrow ? H * 0.90 : H - 14;
+    n.x = Math.max(mx, Math.min(W - mx, n.x + n.vx));
+    n.y = Math.max(topY, Math.min(botY, n.y + n.vy));
   });
 
-  const near = hovered ? neighbors(hovered) : null;
+  const nearNode = hovered || selected;
+  const near = nearNode ? neighbors(nearNode) : null;
 
   edges.forEach(function (e) {
     const lit = near && (near.has(e.a.id) || near.has(e.b.id));
@@ -498,27 +544,61 @@ function frame(time) {
     ctx.globalAlpha = dimmed(n) ? 0.14 : 1;
     ctx.fill();
 
-    ctx.beginPath();
-    ctx.arc(n.x, n.y, r * (isVoice ? 0.62 : 0.5), 0, TAU);
-    ctx.fillStyle = isVoice ? '#fff0cf' : color;
-    ctx.fill();
-
-    if (isVoice || isNear) {
+    const showLogo = isVoice || n.isHub;
+    const logoR = isVoice ? 17 : Math.max(11, r + 3);
+    const showLabel = isVoice || isNear || (n.isHub && (!layout.narrow || r > 8.5));
+    if (showLogo) {
+      ctx.save();
       ctx.beginPath();
-      ctx.arc(n.x, n.y, r + 5 + (isVoice ? Math.sin(time * 0.002) * 2 : 0), 0, TAU);
+      ctx.arc(n.x, n.y, logoR, 0, TAU);
+      ctx.fillStyle = '#f7f2e7';
+      ctx.fill();
+      ctx.clip();
+      const im = groupIcons[n.group];
+      if (im && im.complete && im.naturalWidth) {
+        const s = Math.max((logoR * 2) / im.naturalWidth, (logoR * 2) / im.naturalHeight);
+        const dw = im.naturalWidth * s, dh = im.naturalHeight * s;
+        ctx.drawImage(im, n.x - dw / 2, n.y - dh / 2, dw, dh);
+      } else {
+        ctx.fillStyle = color;
+        ctx.font = '700 ' + Math.round(logoR * 1.15) + 'px system-ui, sans-serif';
+        ctx.textAlign = 'center';
+        ctx.textBaseline = 'middle';
+        ctx.fillText((groupName[n.group] || '?').charAt(0), n.x, n.y + 1);
+      }
+      ctx.restore();
+      ctx.beginPath();
+      ctx.arc(n.x, n.y, logoR, 0, TAU);
+      ctx.strokeStyle = rgba(color, 0.9);
+      ctx.lineWidth = isVoice ? 2.5 : 2;
+      ctx.stroke();
+    } else {
+      ctx.beginPath();
+      ctx.arc(n.x, n.y, r * 0.5, 0, TAU);
+      ctx.fillStyle = color;
+      ctx.fill();
+    }
+
+    if (showLabel) {
+      ctx.beginPath();
+      ctx.arc(n.x, n.y, (showLogo ? logoR : r) + 5 + (isVoice ? Math.sin(time * 0.002) * 2 : 0), 0, TAU);
       ctx.strokeStyle = rgba(color, 0.65);
       ctx.lineWidth = 1;
       ctx.stroke();
     }
 
-    if (isVoice || isNear) {
+    if (showLabel) {
       ctx.font = (isVoice ? '600 15px' : '11px') + ' system-ui, sans-serif';
       ctx.textBaseline = 'middle';
       ctx.lineWidth = 3;
       ctx.strokeStyle = 'rgba(8,8,7,.92)';
-      ctx.strokeText(n.label, n.x + r + 7, n.y);
+      let lx = n.x + r + 9;
+      ctx.textAlign = 'left';
+      if (lx > W - 110) { lx = n.x - r - 9; ctx.textAlign = 'right'; }
+      ctx.strokeText(n.label, lx, n.y);
       ctx.fillStyle = isVoice ? '#f3d6b4' : '#d2c9bb';
-      ctx.fillText(n.label, n.x + r + 7, n.y);
+      ctx.fillText(n.label, lx, n.y);
+      ctx.textAlign = 'left';
     }
     ctx.globalAlpha = 1;
   });

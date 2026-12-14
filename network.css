@@ -348,3 +348,58 @@ body.map-wide footer {
   .map-seo { margin-left: 18px; margin-right: 18px; }
   .map-seo-lead { font-size: 15px; }
 }
+
+
+/* mobile map + legend icons */
+.map-legend-icon {
+  width: 18px; height: 18px; border-radius: 5px;
+  background: #f7f2e7; padding: 1px; object-fit: contain;
+  vertical-align: -4px;
+}
+@media (pointer: coarse) {
+  #sky { touch-action: pan-y; }
+}
+@media (max-width: 760px) {
+  #sky { touch-action: pan-y; }
+  .map-stage { min-height: 560px; }
+  .map-overlay {
+    top: 88px; left: 14px; right: 14px; max-width: none;
+    padding: 14px 16px;
+    border: 1px solid rgba(226,168,120,.22);
+    border-radius: 16px;
+    background: rgba(16,14,12,.74);
+    backdrop-filter: blur(10px);
+  }
+  .map-overlay .map-badge { margin-bottom: 8px; }
+  .map-overlay h1 { font-size: 30px; margin: 6px 0 6px; }
+  .map-overlay p {
+    font-size: 13px; line-height: 1.5;
+    display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden;
+  }
+  .map-how { margin-top: 10px; padding: 10px 13px; min-height: 40px; align-items: center; }
+  .map-stats { left: 14px; right: 14px; bottom: 78px; gap: 6px; }
+  .map-stat { padding: 6px 10px; }
+  .map-stat b { font-size: 16px; margin-right: 5px; }
+  .map-stat span { font-size: 11px; }
+  .map-data { display: none; }
+  .map-legend {
+    left: 0; right: 0; bottom: 0; max-width: none;
+    flex-wrap: nowrap; justify-content: flex-start;
+    overflow-x: auto; -webkit-overflow-scrolling: touch;
+    padding: 12px 14px calc(12px + env(safe-area-inset-bottom));
+    background: linear-gradient(to top, rgba(10,9,8,.94), rgba(10,9,8,.55) 70%, transparent);
+    scrollbar-width: none;
+  }
+  .map-legend::-webkit-scrollbar { display: none; }
+  .map-legend button {
+    flex: 0 0 auto; min-height: 40px; white-space: nowrap;
+    padding: 8px 12px; font-size: 13px; color: #d8cfc0;
+    border: 1px solid rgba(226,168,120,.18); border-radius: 999px;
+    background: rgba(20,18,15,.82);
+  }
+  .map-tip--sheet {
+    left: 14px !important; right: 14px !important;
+    bottom: 150px !important; top: auto !important;
+    width: auto; max-width: none;
+  }
+}
