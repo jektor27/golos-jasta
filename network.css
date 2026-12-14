@@ -60,6 +60,8 @@ body.map-wide footer {
   pointer-events: none;
 }
 
+.map-overlay a { pointer-events: auto; }
+
 .map-kicker {
   font: 12px/1.4 system-ui, sans-serif;
   letter-spacing: .18em;
@@ -273,6 +275,7 @@ body.map-wide footer {
 
 @media (prefers-reduced-motion: reduce) {
   #sky { animation: none !important; }
+}
 
 /* presentation polish */
 .map-badge {

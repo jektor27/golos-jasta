@@ -3,6 +3,13 @@
 
   var curtain = null;
   var navigating = false;
+  var navTimer = null;
+
+  function resetNav() {
+    navigating = false;
+    if (navTimer) { window.clearTimeout(navTimer); navTimer = null; }
+    if (curtain) curtain.classList.remove('is-active');
+  }
 
   function makeCurtain() {
     if (curtain) return curtain;
@@ -32,14 +39,22 @@
     var a = target && target.closest ? target.closest('a') : null;
     if (!isInternal(a)) return;
     e.preventDefault();
-    if (navigating) return;
+    if (navigating) {
+      // Stale flag (e.g. page restored from bfcache): curtain is gone, so
+      // the previous navigation already finished or was abandoned.
+      if (curtain && curtain.classList.contains('is-active')) return;
+      resetNav();
+    }
     navigating = true;
     var el = makeCurtain();
     window.setTimeout(function () { el.classList.add('is-active'); }, 20);
     window.setTimeout(function () { location.assign(a.href); }, 430);
+    navTimer = window.setTimeout(resetNav, 3000);
   }
 
   function enter() {
+    navigating = false;
+    if (navTimer) { window.clearTimeout(navTimer); navTimer = null; }
     if (curtain) window.setTimeout(function () { curtain.classList.remove('is-active'); }, 120);
   }
 
