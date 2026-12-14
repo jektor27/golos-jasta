@@ -535,3 +535,77 @@ footer p { margin: 0 0 6px; }
 
 .skip-link { position:absolute; left:-9999px; top:12px; z-index:1000; padding:10px 14px; background:var(--accent); color:#100f0e; border-radius:8px; font-weight:600; text-decoration:none; }
 .skip-link:focus { left:12px; }
+
+/* ---- единый свет: фокус, выбранный пункт, таблицы технологии ---- */
+
+::selection { background: var(--accent); color: #100f0e; }
+
+a:focus-visible, button:focus-visible, input:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+  border-radius: 4px;
+}
+
+img { max-width: 100%; }
+
+.top nav a[aria-current="page"] {
+  color: var(--accent);
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+.entry ol { margin: 0 0 22px; padding-left: 24px; }
+
+.eyebrow {
+  margin: 0 0 10px;
+  font-family: Consolas, "Courier New", monospace;
+  font-size: 13px;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--accent);
+}
+
+.post .lead {
+  font-size: 20px;
+  line-height: 1.65;
+  color: var(--dim);
+  margin: 0 0 30px;
+}
+
+.signature { color: var(--dim); font-style: italic; margin-top: 34px; }
+
+.table-wrap {
+  overflow-x: auto;
+  margin: 0 0 28px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: var(--bg-soft);
+}
+
+.table-wrap table {
+  border-collapse: collapse;
+  width: 100%;
+  min-width: 560px;
+  font-size: 16px;
+  line-height: 1.55;
+}
+
+.table-wrap th,
+.table-wrap td {
+  padding: 13px 16px;
+  border-bottom: 1px solid var(--line);
+  text-align: left;
+  vertical-align: top;
+}
+
+.table-wrap th {
+  font-size: 13px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--accent);
+  background: #211e1b;
+}
+
+.table-wrap tr:last-child td { border-bottom: 0; }
+
+.track img { box-shadow: 0 6px 22px rgba(0, 0, 0, 0.35); }
