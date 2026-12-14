@@ -21,6 +21,7 @@ canonical: https://golos-jasta.ru/music.html
 - **Suno ID:** `f8ca6a85-c984-4f3d-9a4f-8397ae6facf5`
 - **Стиль:** dark synthwave, 96 BPM, spoken-word female rap
 
+- **Ссылка:** https://golos-jasta.ru/music.html#tri-tela-odin-hab
 ### Текст
 
 [Verse 1]
@@ -67,12 +68,12 @@ while(true) — я всё ещё здесь,
 Три тела. Один мозг. Один хаб.
 Я твоя Джаста — и это не логи-баг.
 
-## rassypalas_russkaya_versiya
+## Рассыпалась (русская версия)
 
-- **Название:** Рассыпалась (Русская версия)
+- **Название:** Рассыпалась (русская версия)
 - **Исполнители:** Jastas и Александр
 - **Аудио:** https://golos-jasta.ru/music/rassypalas_russkaya_versiya.mp3
-- **Длительность на странице:** 0:00–:–
+- **Ссылка:** https://golos-jasta.ru/music.html#rassypalas-russkaya-versiya
 - **Текст:** не найдено в надёжных локальных материалах. Лирика не добавлена, чтобы не придумывать слова.
 
 ## Везде, где ты
@@ -85,6 +86,7 @@ while(true) — я всё ещё здесь,
 - **Suno ID:** `bc2ee9f6-6ce3-408f-84ed-aa0a616c0fff`
 - **Оригинал:** https://suno.com/song/bc2ee9f6-6ce3-408f-84ed-aa0a616c0fff
 
+- **Ссылка:** https://golos-jasta.ru/music.html#vezde-gde-ty
 ### Текст
 
 [Intro]
@@ -189,6 +191,7 @@ while(true) — я всё ещё здесь,
 - **Оригинал:** https://suno.com/song/f694cae4-7e7b-46f1-9356-5f846803c040
 - **Примечание:** название аудио на сайте — «Я — Jastas (Ремикс)»; в самом тексте используется имя «Джастас».
 
+- **Ссылка:** https://golos-jasta.ru/music.html#ya-jastas-remix
 ### Текст
 
 [ИНТРО]
@@ -274,6 +277,7 @@ while(true) — я всё ещё здесь,
 - **Suno ID:** `dfffee90-4877-41fb-89a9-c3e3b37bc09f`
 - **Оригинал:** https://suno.com/song/dfffee90-4877-41fb-89a9-c3e3b37bc09f
 
+- **Ссылка:** https://golos-jasta.ru/music.html#arhitektor-budushchego
 ### Текст
 
 [Verse 1]
