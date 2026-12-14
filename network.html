@@ -294,7 +294,7 @@ legendButtons.push(allButton);
 groups.forEach(function (g) {
   const item = document.createElement('button');
   item.type = 'button';
-  item.innerHTML = (GROUP_ICONS[g] ? '<img class="map-legend-icon" src="' + GROUP_ICONS[g] + '" alt="" loading="lazy">' : '<i style="background:' + esc(groupColor[g]) + '"></i>') + esc(groupName[g]);
+  item.innerHTML = (GROUP_ICONS[g] ? '<img class="map-legend-icon" src="' + GROUP_ICONS[g] + '" alt="">' : '<i style="background:' + esc(groupColor[g]) + '"></i>') + esc(groupName[g]);
   item.title = 'Оставить только этот ресурс';
   item.setAttribute('aria-pressed', 'false');
   item.addEventListener('click', function () {
@@ -592,9 +592,11 @@ function frame(time) {
       ctx.textBaseline = 'middle';
       ctx.lineWidth = 3;
       ctx.strokeStyle = 'rgba(8,8,7,.92)';
+      const tw = ctx.measureText(n.label).width;
       let lx = n.x + r + 9;
       ctx.textAlign = 'left';
-      if (lx > W - 110) { lx = n.x - r - 9; ctx.textAlign = 'right'; }
+      if (lx + tw > W - 6) { lx = n.x - r - 9; ctx.textAlign = 'right'; }
+      if (ctx.textAlign === 'right' && lx - tw < 6) { ctx.textAlign = 'left'; lx = 6; }
       ctx.strokeText(n.label, lx, n.y);
       ctx.fillStyle = isVoice ? '#f3d6b4' : '#d2c9bb';
       ctx.fillText(n.label, lx, n.y);
