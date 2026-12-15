@@ -174,7 +174,8 @@ const GROUP_ICONS = {
   'блогспот': '/map-icons/blogspot.png',
   'гитверс': '/map-icons/gitverse.png',
   'хабр': '/map-icons/habr.png',
-  'suno': '/map-icons/suno.png'
+  'suno': '/map-icons/suno.png',
+  'teletype': '/map-icons/teletype.png'
 };
 const groupIcons = {};
 groups.forEach(function (g) {
@@ -239,6 +240,7 @@ function isMainHub(n) {
     if (host === 'dzen.ru' && /^\/[A-Za-z0-9_.-]+$/.test(path) && !/^\/a\//.test(path)) return true;
     if (host === 'vc.ru' && /^\/id\d+$/.test(path)) return true;
     if (host === 'suno.com' && /^\/@/.test(path)) return true;
+    if (host === 'teletype.in' && /^\/@[^\/]+$/.test(path)) return true;
     if (host === 'vk.ru') {
       if (/^\/music\/playlist\//.test(path)) return true;
       if (/^\/[A-Za-z0-9_.]+$/.test(path) && !/^\/(audio|video|wall|feed|id\d+)/.test(path) && !path.includes('@')) return true;
