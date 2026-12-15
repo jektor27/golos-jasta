@@ -544,7 +544,8 @@ function frame(time) {
     ctx.globalAlpha = dimmed(n) ? 0.14 : 1;
     ctx.fill();
 
-    const showLogo = isVoice || n.isHub;
+    const isSadMain = n.group === 'сад' && /\/slavsad\/?(index\.html)?$/.test((n.url || '').replace(/\/+$/, ''));
+    const showLogo = isVoice || (n.isHub && (n.group !== 'сад' || isSadMain));
     const logoR = isVoice ? 17 : Math.max(11, r + 3);
     const showLabel = isVoice || isNear || (n.isHub && (!layout.narrow || r > 8.5));
     if (showLogo) {
